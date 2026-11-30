@@ -1,0 +1,6 @@
+.venv/
+datasets/disease_classification/plantvillage/raw/**
+!datasets/disease_classification/plantvillage/raw/.gitkeep
+datasets/disease_classification/plantvillage/processed/**
+!datasets/disease_classification/plantvillage/processed/.gitkeep
+datasets/disease_classification/plantvillage/metadata/huggingface_cache/

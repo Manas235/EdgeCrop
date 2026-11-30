@@ -1,0 +1,216 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #f7f8f4;
+  --color-white: #ffffff;
+  --color-border: #e5e9e5;
+  --color-neutral-50: #fbfcfa;
+  --color-neutral-100: #f7f8f4;
+  --color-neutral-200: #e5e9e5;
+  --color-neutral-500: #a9bca9;
+  --color-neutral-600: #66736b;
+  --color-forest-950: #102a20;
+  --color-forest-900: #153b2c;
+  --color-forest-800: #315343;
+  --color-forest-700: #4e6659;
+  --color-forest-600: #66736b;
+  --color-forest-500: #a9bca9;
+  --color-forest-100: #dce8dc;
+  --color-forest-50: #f1f5f0;
+  --color-sage-500: #a9bca9;
+  --color-sage-100: #dce8dc;
+  --color-sage-50: #f1f5f0;
+  --font-display: "Manrope", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 1.25rem;
+  --radius-control: 0.75rem;
+}
+
+:root {
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  font-optical-sizing: auto;
+  background: var(--color-cream);
+  color: var(--color-forest-950);
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--color-cream);
+  color: var(--color-forest-950);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid #a9bca9;
+  outline-offset: 3px;
+}
+
+::selection {
+  color: var(--color-white);
+  background: var(--color-forest-900);
+}
+
+@layer components {
+  .ui-card {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-white);
+    box-shadow: 0 12px 32px -28px rgb(16 42 32 / 24%);
+  }
+
+  .ui-button {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-control);
+    padding: 0.625rem 0.875rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.25rem;
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease,
+      color 160ms ease,
+      box-shadow 160ms ease,
+      transform 160ms ease;
+  }
+
+  .ui-button-primary {
+    background: var(--color-forest-900);
+    color: var(--color-white);
+  }
+
+  .ui-button-primary:hover:not(:disabled) {
+    background: var(--color-forest-950);
+  }
+
+  .ui-button-secondary {
+    border-color: var(--color-border);
+    background: var(--color-white);
+    color: var(--color-forest-900);
+  }
+
+  .ui-button-secondary:hover:not(:disabled) {
+    border-color: var(--color-sage-500);
+    background: var(--color-sage-50);
+  }
+
+  .ui-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.56;
+  }
+
+  .ui-input {
+    min-height: 2.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-control);
+    background: var(--color-white);
+    color: var(--color-forest-950);
+    transition:
+      border-color 160ms ease,
+      box-shadow 160ms ease;
+  }
+
+  .ui-input::placeholder {
+    color: var(--color-neutral-600);
+    opacity: 0.7;
+  }
+
+  .ui-input:focus-visible {
+    border-color: var(--color-forest-700);
+    outline: none;
+    box-shadow: 0 0 0 3px rgb(169 188 169 / 32%);
+  }
+
+  .ui-status {
+    display: inline-flex;
+    min-height: 1.75rem;
+    align-items: center;
+    gap: 0.375rem;
+    border: 1px solid transparent;
+    border-radius: 9999px;
+    padding: 0.25rem 0.625rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: 1rem;
+    white-space: nowrap;
+  }
+
+  .ui-status-success {
+    border-color: #cfe4d2;
+    background: #edf6ee;
+    color: #245d3d;
+  }
+
+  .ui-status-loading,
+  .ui-status-neutral {
+    border-color: var(--color-border);
+    background: var(--color-neutral-100);
+    color: var(--color-neutral-600);
+  }
+
+  .ui-status-error {
+    border-color: #f2d2d2;
+    background: #fff1f1;
+    color: #a33e3e;
+  }
+
+  .ui-status-warning {
+    border-color: #efdfb7;
+    background: #fff8e8;
+    color: #88651b;
+  }
+}
+
+.reveal {
+  animation: rise-in 750ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.reveal-delay-1 {
+  animation-delay: 120ms;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}

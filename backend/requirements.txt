@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+alembic
+psycopg[binary]
+pydantic-settings
+python-dotenv
+PyJWT
+Pillow>=10,<13
+python-multipart>=0.0.18
+httpx>=0.27,<1

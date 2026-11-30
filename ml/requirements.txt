@@ -1,0 +1,5 @@
+datasets==3.6.0
+matplotlib>=3.8,<4
+numpy>=2,<3
+Pillow>=10,<13
+scikit-learn>=1.6,<2
